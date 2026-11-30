@@ -1,6 +1,7 @@
 export const STORAGE_KEY = "instructor-cards.v1";
 export const THEME_KEY = "instructor-cards.theme";
 export const APP_ID = "instructor-cards";
+export const PHOTO_DB_NAME = "instructor-cards.photos";
 export const EXPIRING_WINDOW_DAYS = 90;
 
 export const STARTER_NAMES = ["BLS", "ACLS", "EPC", "AMLS", "PHTLS"] as const;

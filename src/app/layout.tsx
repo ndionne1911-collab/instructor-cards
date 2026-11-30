@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { BASE_PATH } from "@/lib/base-path";
+import { THEME_KEY } from "@/lib/types";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,13 +16,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Instructor Cards",
+  title: "Card Tracker",
   description:
-    "Track EMS instructor certifications, classes taught, and card expirations. Saved on this device.",
-  applicationName: "Instructor Cards",
+    "Track certification cards, expiration dates, and class requirements. Saved on this device.",
+  applicationName: "Card Tracker",
   appleWebApp: {
     capable: true,
-    title: "Instructor Cards",
+    title: "Card Tracker",
     statusBarStyle: "default",
   },
   icons: {
@@ -41,7 +42,7 @@ export const viewport: Viewport = {
   themeColor: "#134e4a",
 };
 
-const themeBoot = `(function(){try{var t=localStorage.getItem("instructor-cards.theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var e=document.documentElement;e.classList.toggle("dark",d);e.style.colorScheme=d?"dark":"light";}catch(err){}})();`;
+const themeBoot = `(function(){try{var t=localStorage.getItem(${JSON.stringify(THEME_KEY)});var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var e=document.documentElement;e.classList.toggle("dark",d);e.style.colorScheme=d?"dark":"light";}catch(err){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
