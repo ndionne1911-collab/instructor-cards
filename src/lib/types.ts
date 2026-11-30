@@ -23,7 +23,22 @@ export type CycleRecord = {
   classesRequired: number | null;
   /** Classes taught when this cycle was closed by a renewal. Null while current. */
   classesTaughtAtClose: number | null;
+  ceHoursRequired: number | null;
+  /** Continuing-education amount logged when this cycle was closed. Null while current. */
+  ceHoursAtClose: number | null;
   closedOn: string | null;
+};
+
+export type CeEntry = {
+  id: string;
+  /** ISO timestamp of the save. */
+  at: string;
+  /** Local calendar day of the course, YYYY-MM-DD. */
+  date: string;
+  title: string;
+  hours: number;
+  category: string;
+  cycleId: string;
 };
 
 export type Discipline = {
@@ -33,6 +48,9 @@ export type Discipline = {
   cycleStartDate: string | null;
   classesTaught: number;
   classesRequired: number | null;
+  ceUnit: string;
+  ceHoursRequired: number | null;
+  ceEntries: CeEntry[];
   notes: string;
   cycleId: string;
   cycles: CycleRecord[];
@@ -51,6 +69,7 @@ export type StatusKind =
   | "expired"
   | "expiring"
   | "requirement"
+  | "ce"
   | "ok";
 
 export type StatusChip = {
@@ -64,6 +83,8 @@ export type DisciplineDraft = {
   cycleStartDate: string;
   classesTaught: string;
   classesRequired: string;
+  ceUnit: string;
+  ceHoursRequired: string;
   notes: string;
 };
 
@@ -73,6 +94,8 @@ export type DisciplineInput = {
   cycleStartDate: string | null;
   classesTaught: number;
   classesRequired: number | null;
+  ceUnit: string;
+  ceHoursRequired: number | null;
   notes: string;
 };
 
